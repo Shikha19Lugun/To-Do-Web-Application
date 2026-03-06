@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>To Do List App</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+    <div class="container">
+        <div class="todo-app">
+            <!-- Creative Header with dynamic date/stats placeholder -->
+            <header>
+                <h2>My To-Do List <img src="images/icon.png" alt=""></h2>
+                <div class="stats">
+                    <p id="date-display"></p>
+                </div>
+            </header>
+            <br>
+
+            <!-- Input Area -->
+            <div class="row">
+                <input type="text" id="input-box" placeholder="What is your next mission?" autocomplete="off">
+                <button onclick="addTask()">Add Task</button>
+            </div>
+
+            <!-- Task Section -->
+            <div class="task-wrapper">
+                <ul id="list-container">
+                    <!-- Tasks will be injected here -->
+                </ul>
+                
+                <!-- Creative "Empty State" that shows when no tasks exist -->
+                <div id="empty-state" style="display: none; text-align: center; margin-top: 20px; opacity: 0.6;">
+                    <p>☕ No tasks yet. Time for a coffee?</p>
+                </div>
+            </div>
+
+            <!-- Footer for bulk actions -->
+            <div class="footer-actions" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+                <small>Pro Tip: Click a task to mark it as finished!</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ensure your script is linked here -->
+    <script src="script.js"></script>
+    
+    <script>
+        // Small helper to add today's date to the creative header
+        const options = { weekday: 'long', month: 'short', day: 'numeric' };
+        document.getElementById('date-display').innerHTML = new Date().toLocaleDateString(undefined, options);
+    </script>
+</body>
+
+</html>
